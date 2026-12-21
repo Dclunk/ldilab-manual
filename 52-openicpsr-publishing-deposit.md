@@ -4,7 +4,7 @@
 
 The complete general sequence is as follows:
 
-1. Publish replication package deposit (openICPSR, others)
+1. [Publish replication package deposit](deposit-publish) (openICPSR, [Zenodo](deposit-publish), others), after [adding the DOI](deposit-add-doi) where required
 2. Publish AEA article
 3. Update the "related publication" link using the "Import from DOI functionality."
 
@@ -55,10 +55,17 @@ Select the transition "`Publish`" to move it to "`Processing Publication`". In t
 
 ## Deposit: Sequences
 
-On openICPSR, the sequence is `Add DOI` -> `Publish`. For other platforms, it often is `Amend publication with DOI`. 
+The correct sequences differ by repository:
+
+- openICPSR:  [`Add DOI`](deposit-add-doi) -> [`Publish`](deposit-publish).
+- Zenodo: [`Add DOI`](deposit-add-doi) -> `Save draft` -> [`Publish`](deposit-publish) (`Accept and publish` into the community), though the DOI can also be added after publication. See the Zenodo documentation on [managing records](https://help.zenodo.org/docs/deposit/manage-records/) and [reviewing community submissions](https://help.zenodo.org/docs/communities/review-submissions/).
+- Dataverse: We do not publish, [`Add DOI`](deposit-add-doi)  only.
+
+For other platforms, when publication is not possible, it often is `Amend publication with DOI` (see [Add DOI](deposit-add-doi), *Codeocean* and *Others* tabs). 
 
 In a separate tab, open the deposit. 
 
+(deposit-add-doi)=
 ## Deposit: Add DOI
 
 
@@ -84,11 +91,11 @@ Scroll down to the "Related Publications" section.
 
 ::::{tab-item} Zenodo
 
-- go to <https://zenodo.org/communities/aeajournals/records> (you need to be a part of the curation team of the American Economic Association Community)
+- go to <https://zenodo.org/communities/aeajournals/records> (you need to be a part of the curation team of the American Economic Association Community; see Zenodo's documentation on [curating community records](https://help.zenodo.org/docs/communities/curate/))
 
 ![Zenodo Community](images/zenodo-add-doi-step1.png)
 
-- Find the item, and click on the "Edit" button (**not "New version"**!)
+- Find the item, and click on the "Edit" button (**not "New version"**!). See Zenodo's documentation on [managing records](https://help.zenodo.org/docs/deposit/manage-records/) and [versions](https://help.zenodo.org/docs/deposit/manage-versions/).
 
 ![Zenodo Edit button](images/zenodo-add-doi-step2.png)
 
@@ -112,7 +119,7 @@ Scroll down to the "Related Publications" section.
 
 ![Zenodo publish and share button](images/zenodo-add-doi-step3.png)
 
-- Scroll down "Related works".
+- Scroll down "Related works" (see Zenodo's [Describe records](https://help.zenodo.org/docs/deposit/describe-records/) documentation).
 - Select
   - `Relation` - `is supplement to`
   - `Identifier` - the DOI in the form of `10.5281/zenodo.1234567` of the manuscript
@@ -163,7 +170,7 @@ If you have a large number of deposits to update, the script [`zenodo_metadata_e
 python zenodo_metadata_editor.py --deposit-id 1234567 --article-doi 10.1257/app.20230046 --replpkg-doi 10.3886/E194388V1  
 ```
 
-which will add the article and replicatory package DOIs to the deposit with ID `1234567`. Note that by default, there are two safeguards: the default instance of Zenodo is `sandbox` (the deposit number would need to exist), and the script will not actually update the deposit. Rather, you need to subsequently go to the web interface, review the changes, and then manually publish the deposit. You will need a Zenodo API token. 
+which will add the article and replicatory package DOIs to the deposit with ID `1234567`. Note that by default, there are two safeguards: the default instance of Zenodo is `sandbox` (the deposit number would need to exist), and the script will not actually update the deposit. Rather, you need to subsequently go to the web interface, review the changes, and then manually publish the deposit. You will need a Zenodo API token (see the [Zenodo REST API documentation](https://developers.zenodo.org)). 
 
 > The script will generate a configuration file if run without arguments, which you can edit, and include the API token. 
 
@@ -198,6 +205,7 @@ In general, for others, you may need to email the repository platform contact.
 
 :::::
 
+(deposit-publish)=
 ## Deposit: Publish
 
 
@@ -223,6 +231,25 @@ Most of the values on the next screen should have been consented to by the autho
 The remaining options are non-selectable. However, verify that the License is correctly chosen - if there is a license file in the deposit, there should be a "`Other license`" selected.
 
 Choose "Publish Project". The project will go public shortly. You should verify that in fact the deposit is publicly accessible at the DOI. Any failure should be reported to openICPSR.
+
+::::
+
+::::{tab-item} Zenodo
+
+First, check that you are able to **publish**, or only to **accept** into the community (see Zenodo's documentation on [reviewing submissions](https://help.zenodo.org/docs/communities/review-submissions/) and the [community overview](https://help.zenodo.org/docs/communities/about-communities/)).
+
+![zenodo publish check](images/zenodo-accept-and-publish.png)
+
+In both cases, you are able to update the metadata of the deposit, including [adding the DOI](deposit-add-doi) to the related publication.
+
+To publish: 
+
+- Click the `Accept and publish` button. 
+- An optional comment can reference internal notes. It is not made public, but is seen by the author/contributor.
+
+![Zenodo comment and publish](images/zenodo-publish-comment.png)
+
+- After clicking `Accept and publish`, the deposit will be made public. You should verify that the DOI resolves correctly and that the deposit is accessible. 
 
 ::::
 
