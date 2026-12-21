@@ -53,12 +53,16 @@ Instructions for those may not yet exist.
 
 Select the transition "`Publish`" to move it to "`Processing Publication`". In the popup, verify that all information seems complete. 
 
+- The field `Replication Package URL` should always lead to the part of the website for administrators. It only leads to a public URL if the external repository has already published the deposit. 
+- The field `openICPSR alternate URL`  should be ignored by **publishers**.
+- The field `RepositoryDOI` on the `Publication info` tab is the **definitive** DOI/URL to use for inclusion in the manuscript and linkages. It should always correspond to the PUBLIC DOI, but may not be active prior to performing the actions on this page.
+
 ## Deposit: Sequences
 
 The correct sequences differ by repository:
 
 - openICPSR:  [`Add DOI`](deposit-add-doi) -> [`Publish`](deposit-publish).
-- Zenodo: [`Add DOI`](deposit-add-doi) -> `Save draft` -> [`Publish`](deposit-publish) (`Accept and publish` into the community), though the DOI can also be added after publication. See the Zenodo documentation on [managing records](https://help.zenodo.org/docs/deposit/manage-records/) and [reviewing community submissions](https://help.zenodo.org/docs/communities/review-submissions/).
+- Zenodo: [`Add DOI`](deposit-add-doi) -> `Save draft` -> [`Publish`](deposit-publish) (`Accept and publish` into the community), though the DOI can also be added after publication. 
 - Dataverse: We do not publish, [`Add DOI`](deposit-add-doi)  only.
 
 For other platforms, when publication is not possible, it often is `Amend publication with DOI` (see [Add DOI](deposit-add-doi), *Codeocean* and *Others* tabs). 
