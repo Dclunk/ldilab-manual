@@ -75,7 +75,7 @@ In particular, you can navigate to your working directory and `git clone` the Bi
 For more information, see [VSCode Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh).
 
 ```{tip}
-A tutorial video (thanks to Lars' former RA Ilona Khimey) is available at [Cornell Video-on-demand](https://vod.video.cornell.edu/media/BioHPC+Walkthrough+%28Mac%29/1_x2tmxhk9).
+A tutorial video (thanks to Lars' former RA DJ Graham) is available at [Cornell Video-on-demand](https://vod.video.cornell.edu/media/Linux+tutorial/1_76agm19f).
 ```
 
 
